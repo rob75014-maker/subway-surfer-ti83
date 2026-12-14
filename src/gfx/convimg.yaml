@@ -1,0 +1,51 @@
+# Configuration convimg — Palette 8-bit (Viaduc Ensoleillé)
+palettes:
+  - name: global_palette
+    max-entries: 256
+    fixed-entries:
+      - color: {index: 0, r: 255, g: 0, b: 255}
+      - color: {index: 1, r: 75, g: 180, b: 210}
+      - color: {index: 2, r: 76, g: 140, b: 43}
+      - color: {index: 3, r: 155, g: 138, b: 114}
+      - color: {index: 4, r: 184, g: 196, b: 208}
+      - color: {index: 5, r: 110, g: 80, b: 54}
+      - color: {index: 6, r: 43, g: 91, b: 158}
+      - color: {index: 7, r: 168, g: 50, b: 25}
+      - color: {index: 8, r: 242, g: 184, b: 146}
+      - color: {index: 9, r: 214, g: 69, b: 33}
+      - color: {index: 10, r: 132, g: 184, b: 58}
+      - color: {index: 11, r: 28, g: 35, b: 45}
+      - color: {index: 12, r: 217, g: 56, b: 41}
+      - color: {index: 13, r: 234, g: 179, b: 8}
+      - color: {index: 14, r: 14, g: 165, b: 233}
+      - color: {index: 15, r: 248, g: 250, b: 252}
+    images: automatic
+
+converts:
+  - name: sprites
+    palette: global_palette
+    transparent-color-index: 0
+    images:
+      - player_run1.png
+      - player_run2.png
+      - player_jump.png
+      - player_roll.png
+      - train_front.png
+      - barrier_low.png
+      - barrier_high.png
+      - ramp.png
+      - coin.png
+      - jetpack.png
+      - magnet.png
+      - hoverboard.png
+      - sneakers.png
+      - multiplier.png
+      - mystery_box.png
+
+outputs:
+  - type: c
+    include-file: gfx.h
+    palettes:
+      - global_palette
+    converts:
+      - sprites
